@@ -1,0 +1,178 @@
+{
+"screenshots/00_architecture.png": [
+1344,
+656
+],
+"screenshots/01_query_expansion.png": [
+1180,
+208
+],
+"screenshots/02_bm25_search.png": [
+1180,
+370
+],
+"screenshots/03_compare_methods.png": [
+1180,
+634
+],
+"screenshots/04_hub_query.png": [
+1180,
+756
+],
+"screenshots/05_evaluate_retrieval.png": [
+1180,
+1141
+],
+"screenshots/06_api_health.png": [
+1180,
+147
+],
+"screenshots/09_web_mobile.png": [
+960,
+1832
+],
+"screenshots/13_evaluate_rag_k5.png": [
+1180,
+796
+],
+"screenshots/15_web_answer_labs.png": [
+1440,
+1250
+],
+"screenshots/16_web_answer_startup_jam.png": [
+1440,
+1150
+],
+"screenshots/17_web_trap_refusal.png": [
+1440,
+900
+],
+"screenshots/18_rag_cli.png": [
+1180,
+269
+],
+"screenshots/19_process_index.png": [
+1180,
+248
+],
+"screenshots/20_evaluate_rag_k8.png": [
+1180,
+756
+],
+"screenshots/21_crawler_test_run.png": [
+1338,
+393
+],
+"screenshots/22_process_first_version.png": [
+982,
+189
+],
+"screenshots/23_colab_embeddings.png": [
+1833,
+919
+],
+"screenshots/24_rag_fallback_model.png": [
+1237,
+441
+],
+"screenshots/25_eval_baseline_bootstrap.png": [
+529,
+822
+],
+"screenshots/26_eval_e5base256.png": [
+529,
+778
+],
+"screenshots/27_eval_heldout.png": [
+1102,
+759
+],
+"screenshots/07_api_docs_swagger.jpg": [
+1437,
+840
+],
+"screenshots/08_web_welcome.jpg": [
+1437,
+840
+],
+"screenshots/10_vscode_project_uvicorn.jpg": [
+1568,
+782
+],
+"screenshots/11_vscode_bm25f_code.jpg": [
+1568,
+782
+],
+"screenshots/12_vscode_rag_prompt.jpg": [
+1568,
+782
+],
+"screenshots/14_web_answer_zaochno.jpg": [
+1437,
+840
+],
+"figures/fig1_methods.png": [
+1440,
+760
+],
+"figures/fig2_progress.png": [
+1440,
+760
+],
+"figures/fig3_rag_accuracy.png": [
+1440,
+720
+],
+"figures/fig4b_categories_final.png": [
+1639,
+780
+],
+"figures/fig4_categories_v1.png": [
+1639,
+780
+],
+"figures/fig5_h4_lemma.png": [
+1240,
+680
+],
+"figures/fig6_generalization.png": [
+1440,
+760
+],
+"figures/scheme_architecture.png": [
+1373,
+1805
+],
+"figures/scheme_request.png": [
+1339,
+1839
+],
+"text/build/formula_1_1.png": [
+522,
+167
+],
+"text/build/formula_1_2.png": [
+1011,
+138
+],
+"text/build/formula_2_1.png": [
+1279,
+224
+],
+"text/build/formula_2_2.png": [
+1351,
+167
+],
+"text/build/formula_2_3.png": [
+1156,
+181
+],
+"text/build/formula_2_4.png": [
+1209,
+205
+],
+"text/build/formula_3_1.png": [
+552,
+205
+]
+}
