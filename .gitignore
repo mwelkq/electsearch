@@ -28,3 +28,22 @@ _backup/
 data/queries_log.jsonl
 data/runtime/
 !figures/*.png
+
+# курсова робота (текст, Word/PDF, рисунки й інструменти для них) — лише локально
+/Курсова_робота.docx
+/Курсова_робота.pdf
+~$*.docx
+/text/
+/journal_kursova.md
+/plan_kursova.md
+/figures/
+/tools/make_figures.py
+/tools/make_schemes.py
+/tools/term_shot.py
+/tools/phone_frame.html
+/screenshots/*
+!/screenshots/08_web_welcome.jpg
+!/screenshots/15_web_answer_labs.png
+!/screenshots/17_web_trap_refusal.png
+!/screenshots/31_site_search_rozklad.png
+!/screenshots/32_assistant_rozklad.png
