@@ -1,6 +1,7 @@
 """Схеми для курсової (Times New Roman, світлі заливки — читаються і в чорно-білому друці):
   figures/scheme_architecture.png — архітектура вебпомічника (рис. 2.1)
   figures/scheme_request.png      — алгоритм обробки запиту (рис. 2.2)
+  figures/scheme_crawler.png, scheme_chunks.png, scheme_rrf.png — схеми додатка А (рис. А.1–А.3)
 
   python tools/make_schemes.py
 """
@@ -207,7 +208,160 @@ def request():
     plt.close(fig)
 
 
+def crawler():
+    """Рисунок А.1: алгоритм роботи краулера (обхід у ширину)."""
+    fig, ax = plt.subplots(figsize=(7.6, 9.4))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 148); ax.axis("off")
+    C = 42
+    box(ax, C, 141, 50, 6, "Початок: головна сторінка сайту", fc=C_EXT, pill=True)
+    box(ax, C, 129, 52, 7, "Додати адресу в чергу (обхід у ширину)")
+    diamond(ax, C, 115, 46, 14, "Черга порожня\nабо досягнуто ліміт?")
+    box(ax, 82, 115, 22, 10, "Зберегти\npages.jsonl", fc=C_EXT, pill=True)
+    box(ax, C, 100, 52, 7, "Взяти наступну адресу з черги")
+    diamond(ax, C, 85, 48, 15, "Дозволено robots.txt,\nне файл і не службова\nсторінка?")
+    box(ax, C, 69, 52, 7, "Завантажити сторінку (пауза 1 с)")
+    box(ax, C, 57, 56, 9, "Вилучити заголовок і текст\n(main, article, .entry-content)")
+    box(ax, C, 45, 60, 7, "Записати сторінку: адреса, заголовок, текст, мова", fc=C_DATA)
+    box(ax, C, 33, 60, 9, "Знайти посилання і нормалізувати адреси\n(слеш у кінці, без якорів і utm_*)")
+    box(ax, C, 20, 56, 7, "Нові адреси свого домену — у чергу")
+
+    arrow(ax, [(C, 138), (C, 132.5)])
+    arrow(ax, [(C, 125.5), (C, 122)])
+    arrow(ax, [(C + 23, 115), (71, 115)], label="так", lpos=(64, 117.5))
+    arrow(ax, [(C, 108), (C, 103.5)], label="ні", lpos=(C + 1.5, 105.8))
+    arrow(ax, [(C, 96.5), (C, 92.5)])
+    arrow(ax, [(C - 24, 85), (5, 85), (5, 115), (C - 23, 115)], label="ні", lpos=(7, 87.5))
+    arrow(ax, [(C, 77.5), (C, 72.5)], label="так", lpos=(C + 1.5, 75))
+    arrow(ax, [(C, 65.5), (C, 61.5)])
+    arrow(ax, [(C, 52.5), (C, 48.5)])
+    arrow(ax, [(C, 41.5), (C, 37.5)])
+    arrow(ax, [(C, 28.5), (C, 23.5)])
+    arrow(ax, [(C + 28, 20), (97, 20), (97, 129), (C + 26, 129)])
+    fig.savefig(OUT / "scheme_crawler.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def chunk_flow():
+    """Рисунок А.2: алгоритм розбиття тексту сторінок на фрагменти."""
+    fig, ax = plt.subplots(figsize=(7.6, 9.4))
+    ax.set_xlim(0, 100); ax.set_ylim(12, 148); ax.axis("off")
+    C = 42
+    box(ax, C, 141, 50, 6, "Початок: очищені сторінки", fc=C_EXT, pill=True)
+    box(ax, C, 129, 52, 7, "Взяти наступну сторінку")
+    box(ax, C, 117, 52, 7, "Розділити текст на абзаци")
+    box(ax, C, 105, 52, 7, "Додати абзац до фрагмента")
+    diamond(ax, C, 91, 46, 14, "Фрагмент довший\nза 1 000 символів?")
+    box(ax, C, 77, 56, 9, "Зберегти фрагмент; новий почати\nз останніх 150 символів", fc=C_DATA)
+    diamond(ax, C, 63, 46, 14, "Залишились\nабзаци?")
+    box(ax, C, 48, 56, 9, "Додати до кожного фрагмента\nзаголовок і розділ сайту")
+    diamond(ax, C, 34, 40, 13, "Є ще сторінки?")
+    box(ax, C, 20, 50, 6, "Кінець: chunks.jsonl", fc=C_EXT, pill=True)
+
+    arrow(ax, [(C, 138), (C, 132.5)])
+    arrow(ax, [(C, 125.5), (C, 120.5)])
+    arrow(ax, [(C, 113.5), (C, 108.5)])
+    arrow(ax, [(C, 101.5), (C, 98)])
+    arrow(ax, [(C, 84), (C, 81.5)], label="так", lpos=(C + 1.5, 82.5))
+    arrow(ax, [(C - 23, 91), (5, 91), (5, 63), (C - 23, 63)], label="ні", lpos=(7, 93.5))
+    arrow(ax, [(C, 72.5), (C, 70)])
+    arrow(ax, [(C + 23, 63), (90, 63), (90, 105), (C + 26, 105)], label="так", lpos=(C + 25, 65.5))
+    arrow(ax, [(C, 56), (C, 52.5)], label="ні", lpos=(C + 1.5, 54.5))
+    arrow(ax, [(C, 43.5), (C, 40.5)])
+    arrow(ax, [(C + 20, 34), (97, 34), (97, 129), (C + 26, 129)], label="так", lpos=(C + 22, 36.5))
+    arrow(ax, [(C, 27.5), (C, 23)], label="ні", lpos=(C + 1.5, 25.5))
+    fig.savefig(OUT / "scheme_chunk_flow.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def chunks():
+    """Рисунок А.2: розбиття сторінки на фрагменти з перекриттям."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.6))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 62); ax.axis("off")
+    # текст сторінки з межами абзаців
+    ax.text(50, 59, "Текст сторінки після очищення (межі абзаців позначено рисками)", ha="center", va="center", fontsize=FS)
+    ax.add_patch(FancyBboxPatch((4, 49), 92, 6, boxstyle="round,pad=0,rounding_size=0.8", fc=C_PROC, ec=EDGE, lw=1.2))
+    for x in (17, 29, 38, 51, 63, 72, 84):
+        ax.plot([x, x], [49.6, 54.4], color=EDGE, lw=0.9)
+    # фрагменти
+    spans = [(4, 40), (34, 70), (64, 96)]
+    ys = [40, 31.5, 23]
+    for i, ((x0, x1), y) in enumerate(zip(spans, ys)):
+        ax.add_patch(FancyBboxPatch((x0, y - 3), x1 - x0, 6, boxstyle="round,pad=0,rounding_size=0.8",
+                                    fc=C_DATA, ec=EDGE, lw=1.2, zorder=2))
+        ax.text((x0 + x1) / 2, y, f"Фрагмент {i + 1} (≈1 000 символів)", ha="center", va="center", fontsize=FS - 1, zorder=3)
+        ax.plot([x0, x0], [49, y + 3], color="#8A96A6", lw=0.8, ls=(0, (3, 3)), zorder=1)
+        ax.plot([x1, x1], [49, y + 3], color="#8A96A6", lw=0.8, ls=(0, (3, 3)), zorder=1)
+    for x0, x1, y in ((34, 40, 36.2), (64, 70, 27.7)):
+        ax.add_patch(Rectangle((x0, y - 1.5), x1 - x0, 3, fc="none", ec=LINE, lw=1.0, hatch="////", zorder=4))
+    ax.annotate("перекриття\n150 символів", xy=(37, 34.5), xytext=(18, 27.5), fontsize=FS - 1.5, style="italic",
+                ha="center", va="center", arrowprops=dict(arrowstyle="-|>", color=LINE, lw=1.0, mutation_scale=10))
+    # запис для індексу
+    box(ax, 50, 7, 92, 9, "Текст фрагмента для індексу = шлях розділу («Навчання › Магістратура ›\n"
+                          "Комп'ютерні науки») + заголовок сторінки + текст фрагмента", fc=C_EXT, fs=FS - 0.5)
+    arrow(ax, [(80, 20), (80, 11.5)])
+    fig.savefig(OUT / "scheme_chunks.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def rrf_example():
+    """Рисунок А.3: приклад об'єднання двох списків методом RRF."""
+    fig, ax = plt.subplots(figsize=(7.6, 6.2))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 80); ax.axis("off")
+    box(ax, 50, 75, 30, 6, "Запит", fc=C_EXT, pill=True)
+    box(ax, 22, 56, 34, 17, "BM25\n1. Сторінка A\n2. Сторінка B\n3. Сторінка C")
+    box(ax, 78, 56, 34, 17, "Семантичний пошук\n1. Сторінка B\n2. Сторінка D\n3. Сторінка A")
+    box(ax, 50, 28, 66, 23, "RRF(d) = Σ 1 / (60 + rank)\n"
+                            "A:  1/61 + 1/63 = 0,0323\n"
+                            "B:  1/62 + 1/61 = 0,0325\n"
+                            "D:  1/62 = 0,0161\n"
+                            "C:  1/63 = 0,0159", fc=C_DATA)
+    box(ax, 50, 6, 56, 7, "Гібридна видача: B, A, D, C", fc=C_EXT)
+    arrow(ax, [(50, 72), (22, 64.5)])
+    arrow(ax, [(50, 72), (78, 64.5)])
+    arrow(ax, [(22, 47.5), (40, 39.5)])
+    arrow(ax, [(78, 47.5), (60, 39.5)])
+    arrow(ax, [(50, 16.5), (50, 9.5)])
+    fig.savefig(OUT / "scheme_rrf.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def compare():
+    """Рисунок А.4: порівняння лексичного і семантичного пошуку на одному запиті."""
+    fig, ax = plt.subplots(figsize=(7.8, 7.4))
+    ax.set_xlim(0, 100); ax.set_ylim(0, 96); ax.axis("off")
+    frame(ax, 1, 1, 48.5, 95, "Лексичний пошук\n(BM25)")
+    frame(ax, 51.5, 1, 99, 95, "Семантичний пошук\n(embeddings e5)")
+    L, R = 24.75, 75.25
+    for x in (L, R):
+        box(ax, x, 79, 40, 6, "«як навчатися заочно»", fc=C_EXT, pill=True)
+    # лексичний
+    box(ax, L, 66, 42, 9, "Токенізація і лематизація:\nнавчатися, заочний", fs=FS - 0.5)
+    box(ax, L, 52, 42, 9, "Пошук сторінок, де є\nці самі леми", fs=FS - 0.5)
+    box(ax, L, 37, 42, 11, "Оцінка BM25: частота слова\nу фрагменті × рідкість\nслова в корпусі (IDF)", fs=FS - 0.5)
+    box(ax, L, 21, 42, 9, "«Заочне навчання» — 15,25\n«Заочна форма» — 15,17", fc=C_DATA, fs=FS - 0.5)
+    box(ax, L, 8, 42, 8, "+ точні назви, абревіатури\n− не бачить синонімів", fs=FS - 1)
+    # семантичний
+    box(ax, R, 66, 42, 9, "Модель e5 перетворює запит\nна вектор із 384 чисел", fs=FS - 0.5)
+    box(ax, R, 52, 42, 9, "[0,12; −0,03; 0,41; …]", fc=C_LLM, fs=FS - 0.5)
+    box(ax, R, 37, 42, 11, "Косинусна подібність\nз векторами всіх\nфрагментів", fs=FS - 0.5)
+    box(ax, R, 21, 42, 9, "«Навчання» — 0,860\n«Силабуси ВПК 2020» — 0,853", fc=C_DATA, fs=FS - 0.5)
+    box(ax, R, 8, 42, 8, "+ розуміє зміст і синоніми\n− плутає близькі теми", fs=FS - 1)
+    for x in (L, R):
+        arrow(ax, [(x, 76), (x, 70.5)])
+        arrow(ax, [(x, 61.5), (x, 56.5)])
+        arrow(ax, [(x, 47.5), (x, 42.5)])
+        arrow(ax, [(x, 31.5), (x, 25.5)])
+        arrow(ax, [(x, 16.5), (x, 12)])
+    fig.savefig(OUT / "scheme_compare.png", dpi=220, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     architecture()
     request()
-    print("OK", OUT / "scheme_architecture.png", OUT / "scheme_request.png")
+    crawler()
+    chunk_flow()
+    chunks()
+    rrf_example()
+    compare()
+    print("OK", *sorted(p.name for p in OUT.glob("scheme_*.png")))

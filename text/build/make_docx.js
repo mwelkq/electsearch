@@ -1,6 +1,6 @@
 // Збирає розділи курсової (text/rozdil2.md, text/rozdil3.md, …) в один Word-файл
 // «Курсова_робота.docx» у корені папки курсової.
-// Оформлення (методичка кафедри): A4, поля ліве 25, праве 10, верхнє і нижнє 20 мм, Times New Roman 14, інтервал 1,5, абзацний відступ 1,25 см,
+// Оформлення (вимоги кафедри 2026): A4, поля ліве, верхнє і нижнє 20 мм, праве 10 мм, Times New Roman 14, інтервал 1,5, абзацний відступ 1,25 см,
 // рисунки з підписами «Рисунок N.M – …», формули картинками з номером праворуч, кожен розділ з нової сторінки.
 //
 //   python text/build/formulas.py      # спершу формули -> PNG
@@ -19,7 +19,7 @@ const sizes = JSON.parse(fs.readFileSync(path.join(__dirname, "sizes.json"), "ut
 const MM = 56.7; // DXA на мм
 const FONT = "Times New Roman";
 const BODY = 28; // 14 pt
-const CONTENT_MM = 210 - 25 - 10;
+const CONTENT_MM = 210 - 20 - 10;
 const GAP = 420; // один порожній рядок при інтервалі 1,5
 const LINE = { line: 360, before: 0, after: 0 };
 const INDENT = Math.round(12.5 * MM);
@@ -29,29 +29,42 @@ const CHAPTERS = [
   { n: 0, md: "text/anotatsiia.md", figs: {}, front: true },
   { n: 0, md: "text/skorochennia.md", figs: {}, abbr: true },
   { n: 0, md: "text/vstup.md", figs: {} },
-  { n: 1, md: "text/rozdil1.md", figs: {} },
-  { n: 2, md: "text/rozdil2.md", figs: {
-    "2.1": ["figures/scheme_architecture.png", "Архітектура вебпомічника: підготовчий етап і обробка запиту"],
-    "2.2": ["figures/scheme_request.png", "Алгоритм обробки запиту користувача"],
-    "2.3": ["screenshots/08_web_welcome.jpg", "Привітальний екран чат-інтерфейсу"],
-    "2.4": ["screenshots/15_web_answer_labs.png", "Відповідь на питання «Лабораторії факультету»"],
-    "2.5": ["screenshots/17_web_trap_refusal.png", "Відповідь на питання поза темою («рецепт борщу»)"],
+  { n: 1, md: "text/rozdil1.md", figs: {
+    "1.1": ["figures/scheme_architecture.png", "Архітектура вебпомічника: підготовчий етап і обробка запиту"],
   } },
+  { n: 2, md: "text/rozdil2.md", figs: {} },
   { n: 3, md: "text/rozdil3.md", figs: {
-    "3.1": ["figures/fig4_categories_v1.png", "Hit@3 за категоріями запитів у базовій конфігурації"],
-    "3.2": ["figures/fig2_progress.png", "Внесок покращень у якість пошуку (MRR)"],
-    "3.3": ["figures/fig5_h4_lemma.png", "Вплив лематизації на якість пошуку (гіпотеза H4)"],
-    "3.4": ["figures/fig1_methods.png", "Якість пошуку трьох методів у фінальній конфігурації"],
-    "3.5": ["figures/fig4b_categories_final.png", "Hit@3 за категоріями запитів у фінальній конфігурації"],
-    "3.6": ["figures/fig3_rag_accuracy.png", "Точність відповідей системи RAG за версіями"],
-    "3.7": ["figures/fig6_generalization.png", "Якість на робочому наборі та на нових запитах"],
+    "3.1": ["figures/scheme_request.png", "Алгоритм обробки запиту користувача"],
+    "3.2": ["screenshots/08_web_welcome.jpg", "Привітальний екран чат-інтерфейсу"],
+  } },
+  { n: 4, md: "text/rozdil4.md", figs: {
+    "4.1": ["figures/fig4_categories_v1.png", "Hit@3 за категоріями запитів у базовій конфігурації"],
+    "4.2": ["figures/fig2_progress.png", "Внесок покращень у якість пошуку (MRR)"],
+    "4.3": ["figures/fig5_h4_lemma.png", "Вплив лематизації на якість пошуку (гіпотеза H4)"],
+    "4.4": ["figures/fig1_methods.png", "Якість пошуку трьох методів у фінальній конфігурації"],
+    "4.5": ["figures/fig4b_categories_final.png", "Hit@3 за категоріями запитів у фінальній конфігурації"],
+    "4.6": ["figures/fig3_rag_accuracy.png", "Точність відповідей системи RAG за версіями"],
+    "4.7": ["figures/fig6_generalization.png", "Якість на робочому наборі та на нових запитах"],
+    "4.8": ["screenshots/15_web_answer_labs.png", "Відповідь на питання «Лабораторії факультету»"],
+    "4.9": ["screenshots/17_web_trap_refusal.png", "Відповідь на питання поза темою («рецепт борщу»)"],
+    "4.10": ["screenshots/31_site_search_rozklad.png", "Пошук на сайті факультету: запит «де подивитись розклад пар»"],
+    "4.11": ["screenshots/32_assistant_rozklad.png", "Вебпомічник: запит «де подивитись розклад пар»"],
+    "4.12": ["screenshots/33_site_search_dekanat.png", "Пошук на сайті факультету: запит «деканат»"],
+    "4.13": ["screenshots/34_assistant_dekanat.png", "Вебпомічник: запит «деканат»"],
   } },
   { n: 0, md: "text/vysnovky.md", figs: {} },
+  { n: 0, md: "text/repozytorii.md", figs: {} },
   { sources: true },
-  { n: 0, md: "text/dodatok.md", figs: {}, appendix: true },
+  { n: 0, md: "text/dodatok_a.md", appendix: true, figs: {} },
+  { n: 0, md: "text/dodatok_b.md", appendix: true, figs: {
+    "Б.1": ["figures/scheme_crawler.png", "Алгоритм роботи краулера"],
+    "Б.2": ["figures/scheme_chunk_flow.png", "Алгоритм розбиття тексту на фрагменти"],
+    "Б.3": ["figures/scheme_compare.png", "Лексичний і семантичний пошук на запиті «як навчатися заочно»"],
+    "Б.4": ["figures/scheme_rrf.png", "Приклад об'єднання двох списків методом RRF"],
+  } },
 ];
 const FIGS = Object.assign({}, ...CHAPTERS.filter((c) => c.figs).map((c) => c.figs));
-const MAX_H = { "2.1": 215, "2.2": 215, "2.3": 120, "2.4": 150, "2.5": 120 };
+const MAX_H = { "1.1": 215, "3.1": 215, "3.2": 120, "4.8": 150, "4.9": 120, "4.10": 90, "4.11": 110, "4.12": 130, "4.13": 110, "Б.1": 190, "Б.2": 190, "Б.3": 170, "Б.4": 130 };
 
 const px = (mm) => Math.round(mm * 96 / 25.4); // docx-js міряє в пікселях 96 dpi
 function img(rel, maxWmm, maxHmm) {
@@ -61,6 +74,9 @@ function img(rel, maxWmm, maxHmm) {
   return new ImageRun({ type: rel.endsWith(".png") ? "png" : "jpg", data: fs.readFileSync(path.join(ROOT, rel)), transformation: { width: px(wmm), height: px(hmm) } });
 }
 
+// український апостроф ’ замість прямого ' між кириличними літерами
+const apos = (t) => t.replace(/(?<=[А-Яа-яІіЇїЄєҐґ])'(?=[А-Яа-яІіЇїЄєҐґ])/g, "\u2019");
+
 // --- інлайн-розмітка: **жирний**, *курсив*, `код`, екрановані символи ---
 const STAR = "\u0001";
 function runs(text, base = {}) {
@@ -68,7 +84,7 @@ function runs(text, base = {}) {
     .replace(/\\\[/g, "[").replace(/\\\]/g, "]").replace(/&#91;/g, "[").replace(/&#93;/g, "]").replace(/\\([_`#|])/g, "$1");
   const out = [];
   const re = /(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g;
-  const mk = (t, extra) => new TextRun({ text: cites(t).split(STAR).join("*"), font: FONT, size: BODY, ...extra, ...base });
+  const mk = (t, extra) => new TextRun({ text: apos(cites(t)).split(STAR).join("*"), font: FONT, size: BODY, ...extra, ...base });
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(mk(text.slice(last, m.index), {}));
@@ -84,8 +100,8 @@ function runs(text, base = {}) {
 
 // посилання на рисунки: прибираємо шлях до файлу, запам'ятовуємо рисунок
 function takeFigs(text, pending) {
-  text = text.replace(/рис\. (\d+\.\d+), `(?:screenshots|figures)\/[^`]+`/g, (_, n) => { pending.push(n); return `рис. ${n}`; });
-  text = text.replace(/рис\. (\d+\.\d+) \(`(?:screenshots|figures)\/[^`]+`\)/g, (_, n) => { pending.push(n); return `рис. ${n}`; });
+  text = text.replace(/рис\. ([\dА-Я]+\.\d+), `(?:screenshots|figures)\/[^`]+`/g, (_, n) => { pending.push(n); return `рис. ${n}`; });
+  text = text.replace(/рис\. ([\dА-Я]+\.\d+) \(`(?:screenshots|figures)\/[^`]+`\)/g, (_, n) => { pending.push(n); return `рис. ${n}`; });
   return text;
 }
 
@@ -143,7 +159,9 @@ function table(rows) {
         borders: { top: border, bottom: border, left: border, right: border },
         margins: { top: 40, bottom: 40, left: 80, right: 80 },
         shading: i === 0 ? { type: ShadingType.CLEAR, fill: "F2F2F2", color: "auto" } : undefined,
-        children: [new Paragraph({ children: runs(c.trim(), { size: 24, ...(i === 0 ? { bold: true } : {}) }), alignment: i === 0 ? AlignmentType.CENTER : AlignmentType.LEFT, spacing: { line: 240 } })],
+        children: [new Paragraph({ children: runs(c.trim(), { size: 24, ...(i === 0 ? { bold: true } : {}) }), alignment: i === 0 ? AlignmentType.CENTER : AlignmentType.LEFT, spacing: { line: 240 },
+          // невелика таблиця не розривається між сторінками (немає потреби в «Продовженні таблиці»)
+          keepNext: rows.length <= 16 && i < rows.length - 1 })],
       })),
     })),
   });
@@ -163,7 +181,7 @@ for (const c of CHAPTERS) if (c.md) {
   }
   mdLines[c.md] = keep;
 }
-const CITE = /\\?\[(\d+(?:, \d+)*)\\?\]/g;
+const CITE = /\\?\[(\d+(?:, \d+)*)(?:, с\. [^\]\\]+)?\\?\]/g;
 const order = [];
 for (const c of CHAPTERS) if (c.md) {
   let inCode = false;
@@ -177,7 +195,8 @@ order.forEach((n) => { if (!SRC[n]) console.warn("Немає джерела дл
 Object.keys(SRC).sort((a, b) => a - b).forEach((n) => { if (!order.includes(n)) { console.warn("Джерело без посилання:", n); order.push(n); } });
 const NEWNUM = Object.fromEntries(order.map((n, i) => [n, i + 1]));
 function cites(t) {
-  return t.replace(/\[(\d+(?:, \d+)*)\]/g, (_, s) => "[" + s.split(", ").map((n) => NEWNUM[n] ?? n).sort((a, b) => a - b).join(", ") + "]");
+  return t.replace(/\[(\d+), (с\. [^\]]+)\]/g, (_, n, pg) => `[${NEWNUM[n] ?? n}, ${pg}]`)
+    .replace(/\[(\d+(?:, \d+)*)\]/g, (_, s) => "[" + s.split(", ").map((n) => NEWNUM[n] ?? n).sort((a, b) => a - b).join(", ") + "]");
 }
 
 // підстановки у вступі: кількість рисунків, таблиць, джерел, сторінок
@@ -195,11 +214,11 @@ function codeBlock(codeLines) {
   const total = Math.round(CONTENT_MM * MM);
   return new Table({
     width: { size: total, type: WidthType.DXA }, columnWidths: [total],
-    rows: [new TableRow({ children: [new TableCell({
+    rows: [new TableRow({ cantSplit: codeLines.length <= 30, children: [new TableCell({
       width: { size: total, type: WidthType.DXA },
       borders: { top: border, bottom: border, left: border, right: border },
       margins: { top: 60, bottom: 60, left: 100, right: 100 },
-      children: codeLines.map((c) => new Paragraph({ spacing: { line: 240, before: 0, after: 0 },
+      children: codeLines.map((c, k) => new Paragraph({ spacing: { line: 240, before: 0, after: 0 }, keepNext: codeLines.length <= 30 && k < codeLines.length - 1,
         children: [new TextRun({ text: c.length ? c : " ", font: "Courier New", size: 20 })] })),
     })] })],
   });
@@ -213,7 +232,8 @@ function h1(text, ch) {
   let m;
   if ((m = text.match(/^Розділ (\d+)\. (.+)$/))) return P([T(`РОЗДІЛ ${m[1]}`), T(m[2].toUpperCase(), true)], { heading: HeadingLevel.HEADING_1 });
   if ((m = text.match(/^Додаток ([А-Я])\. (.+)$/))) return P([T(`Додаток ${m[1]}`), T(m[2], true)], { heading: HeadingLevel.HEADING_1 });
-  if (ch.front) return P([T(text.toUpperCase())]);
+  // анотація і Abstract — на одній сторінці
+  if (ch.front) return P([T(text.toUpperCase())], text === "Abstract" ? { pageBreakBefore: false, spacing: { before: GAP, after: GAP, line: 360 } } : {});
   return P(runs(text.toUpperCase(), { bold: true }), { heading: HeadingLevel.HEADING_1 });
 }
 
@@ -223,7 +243,7 @@ function abbrLine(L) {
   const k = L.indexOf(" – ");
   return new Paragraph({
     spacing: LINE, indent: { left: ABBR_W, hanging: ABBR_W }, tabStops: [{ type: "left", position: ABBR_W }],
-    children: [new TextRun({ text: L.slice(0, k), font: FONT, size: BODY }), new TextRun({ text: "\t– " + L.slice(k + 3), font: FONT, size: BODY })],
+    children: [new TextRun({ text: apos(L.slice(0, k)), font: FONT, size: BODY }), new TextRun({ text: "\t– " + apos(L.slice(k + 3)), font: FONT, size: BODY })],
   });
 }
 
@@ -242,6 +262,11 @@ function chapter(ch) {
       i++; continue;
     }
     if (i < 6 && L.includes("·") && L.length < 80) { i++; continue; } // дата й автор під назвою
+    if (L.startsWith("### ")) {
+      const title = L.slice(4).replace(/^([0-9А-ЯІЇЄҐ]+(?:\.\d+)+)\.\s+/, "$1 ");
+      out.push(new Paragraph({ children: runs(title, { bold: true }), heading: HeadingLevel.HEADING_3, indent: { firstLine: INDENT }, spacing: { before: GAP, after: GAP, line: 360 }, keepNext: true }));
+      i++; continue;
+    }
     if (L.startsWith("## ")) {
       // «2.1 Назва» — без крапки після номера (вимога методички)
       const title = L.slice(3).replace(/^([0-9А-ЯІЇЄҐ]+(?:\.\d+)+)\.\s+/, "$1 ");
@@ -305,33 +330,30 @@ function sourcesSection() {
 }
 
 // --- титульна сторінка і зміст ---
-const C = (text, opt = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 360, before: 0, after: 0, ...(opt.spacing || {}) }, children: [new TextRun({ text, font: FONT, size: BODY, bold: !!opt.bold, allCaps: !!opt.caps })] });
-const R = (text) => new Paragraph({ indent: { left: Math.round(85 * MM) }, spacing: { line: 360, before: 0, after: 0 }, children: [new TextRun({ text, font: FONT, size: BODY })] });
+const C = (text, opt = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 360, before: 0, after: 0, ...(opt.spacing || {}) }, children: [new TextRun({ text: apos(text), font: FONT, size: BODY, bold: !!opt.bold })] });
+const R = (text) => new Paragraph({ alignment: AlignmentType.RIGHT, spacing: { line: 360, before: 0, after: 0 }, children: [new TextRun({ text: apos(text), font: FONT, size: BODY })] });
 const titlePage = [
-  C("МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ"),
-  C("ЛЬВІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ ІМЕНІ ІВАНА ФРАНКА"),
+  C("Міністерство освіти і науки України"),
+  C("Львівський національний університет імені Івана Франка"),
   C("Факультет електроніки та комп'ютерних технологій"),
-  C("Кафедра ________________________________________"),
-  C("КУРСОВА РОБОТА", { bold: true, spacing: { before: 1500 } }),
-  C("на тему:"),
-  C("«Розробка та дослідження методів пошуку інформації", { bold: true, spacing: { before: 120 } }),
-  C("для вебпомічника навігації сайтом", { bold: true }),
-  C("із використанням великих мовних моделей»", { bold: true }),
-  new Paragraph({ children: [], spacing: { before: 900 } }),
-  R("Виконала: студентка ___ курсу,"),
-  R("групи ________"),
-  R("спеціальності ____________________"),
-  R("Руминська М."),
-  new Paragraph({ children: [], spacing: { before: 240 } }),
-  R("Керівник: ________________________"),
-  R("________________________________"),
-  new Paragraph({ children: [], spacing: { before: 240 } }),
-  R("Оцінка: ______________"),
-  C("Львів – 2026", { spacing: { before: 1300 } }),
+  C("Кафедра системного проектування"),
+  C("Курсова робота", { bold: true, spacing: { before: 2600 } }),
+  C("«Розробка та дослідження методів пошуку інформації"),
+  C("для вебпомічника навігації сайтом"),
+  C("із використанням великих мовних моделей»"),
+  new Paragraph({ children: [], spacing: { before: 1000 } }),
+  R("Виконала:"),
+  R("студентка групи ФЕІ-25с"),
+  R("спеціальності F3 Комп'ютерні науки"),
+  R("______________ Руминська М."),
+  R("Науковий керівник:"),
+  R("__________ доц. Гера О.Б."),
+  R("«____» ___________2026 р."),
+  C("Львів 2026", { bold: true, spacing: { before: 2500 } }),
 ];
 const tocPage = [
   new Paragraph({ children: [new TextRun({ text: "ЗМІСТ", font: FONT, size: BODY, bold: true })], alignment: AlignmentType.CENTER, pageBreakBefore: true, spacing: { before: 0, after: GAP } }),
-  new TableOfContents("Зміст", { hyperlink: true, headingStyleRange: "1-2" }),
+  new TableOfContents("Зміст", { hyperlink: true, headingStyleRange: "1-3" }),
 ];
 
 const front = [...titlePage, ...CHAPTERS.filter((c) => c.front).flatMap(chapter), ...tocPage];
@@ -339,12 +361,13 @@ const children = CHAPTERS.filter((c) => !c.front).flatMap(chapter);
 const listIndent = { indent: { left: INDENT + 560, hanging: 560 } };
 const numCfg = (ref, start) => ({ reference: ref, levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", start, alignment: AlignmentType.LEFT, style: { paragraph: listIndent } }] });
 
-const PAGE = { size: { width: 11906, height: 16838 }, margin: { top: Math.round(20 * MM), bottom: Math.round(20 * MM), left: Math.round(25 * MM), right: Math.round(10 * MM), header: Math.round(10 * MM) } };
+const PAGE = { size: { width: 11906, height: 16838 }, margin: { top: Math.round(20 * MM), bottom: Math.round(20 * MM), left: Math.round(20 * MM), right: Math.round(10 * MM), header: Math.round(10 * MM) } };
 const doc = new Document({
   styles: {
     default: { document: { run: { font: FONT, size: BODY } } },
     paragraphStyles: [
       { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: BODY, bold: true, color: "000000" }, paragraph: { spacing: { before: 0, after: GAP }, keepNext: true, outlineLevel: 0 } },
+      { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: BODY, bold: true, color: "000000" }, paragraph: { spacing: { before: GAP, after: GAP }, keepNext: true, outlineLevel: 2 } },
       { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: FONT, size: BODY, bold: true, color: "000000" }, paragraph: { spacing: { before: GAP, after: GAP }, keepNext: true, outlineLevel: 1 } },
     ],
   },

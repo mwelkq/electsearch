@@ -186,21 +186,25 @@ class _Cached:
 def ask(req: AskRequest, request: Request):
     _check_method(req.method)
     rate_limit(request)
-    if not state["key"]:
-        raise HTTPException(503, "Не задано GEMINI_API_KEY (файл .env)")
     t0 = time.time()
     pages = get_searcher().search(req.question, req.method, req.k, expand=True)
     titles = {p["url"]: p["title"] for p in pages}
+
+    def search_only(answer):
+        # без мовної моделі віддаємо результати пошуку, щоб помічник лишався корисним
+        log_query({"question": req.question, "method": req.method, "k": req.k, "degraded": True,
+                   "retrieved": [p["url"] for p in pages], "latency": round(time.time() - t0, 2)})
+        return {"found": None, "answer": answer, "recommended": None, "alternatives": [],
+                "results": [_page(p) for p in pages], "degraded": True,
+                "latency": round(time.time() - t0, 2)}
+
+    if not state["key"]:  # запуск без ключа Gemini: режим лише пошуку
+        return search_only("Мовну модель не підключено. Ось що знайшов пошук за вашим запитом.")
     try:
         res = rag.answer_question(req.question, _Cached(pages), state["key"], req.method, req.k,
                                   MODEL, True, fallbacks=FALLBACKS)
     except Exception:
-        # LLM недоступна: віддаємо результати пошуку, щоб помічник лишався корисним
-        log_query({"question": req.question, "method": req.method, "k": req.k, "degraded": True,
-                   "retrieved": [p["url"] for p in pages], "latency": round(time.time() - t0, 2)})
-        return {"found": None, "answer": "Мовна модель зараз недоступна. Ось що знайшов пошук за вашим запитом.",
-                "recommended": None, "alternatives": [], "results": [_page(p) for p in pages],
-                "degraded": True, "latency": round(time.time() - t0, 2)}
+        return search_only("Мовна модель зараз недоступна. Ось що знайшов пошук за вашим запитом.")
     rec = res["recommended_url"]
     log_query({"question": req.question, "method": req.method, "k": req.k, "degraded": False,
                "found": res["found"], "recommended": rec, "model": res["model_used"],
